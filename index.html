@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width" />
+    <!-- secret-part-A: ope -->
+    <meta data-secret="nSe" />
+    <title>Research Portal</title>
+  </head>
+  <body>
+    <div id="app">
+      <header>Research Portal</header>
+
+      <!-- hidden-key-fragment: same -->
+      <section id="features">
+        <p>Latest articles</p>
+        <!-- data: do not show this publicly -->
+        <div id="dev-signal" data-enc="091c04091020201a292a222f2d2f102e203e593a2329232b2e"></div>
+      </section>
+
+      <footer>
+        <small>Contact support</small>
+        <!-- last-frag: ame -->
+      </footer>
+    </div>
+
+    <script>
+    (function(){
+      function _x(a,b){
+        var r="";
+        for(var i=0;i<a.length;i+=2){
+          var byte = parseInt(a.substr(i,2),16);
+          r += String.fromCharCode(byte ^ b.charCodeAt((i/2)%b.length));
+        }
+        return r;
+      }
+
+      window.devReveal = function(){
+        var el = document.getElementById('dev-signal');
+        var encoded = el.getAttribute('data-enc');
+        try {
+          var k = buildKey();
+          var flag = _x(encoded,k);
+          console.log("[devReveal] " + flag);
+        } catch(e){}
+      };
+    })();
+    </script>
+  </body>
+</html>
